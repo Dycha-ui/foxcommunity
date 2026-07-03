@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fox Community — Create Account</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <div class="container">
+        <div class="box">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 48 48" fill="none">
+                        <path d="M24 4L8 14v12c0 9.6 6.8 18.6 16 20.8C33.2 44.6 40 35.6 40 26V14L24 4z" fill="rgba(249,115,22,0.12)" stroke="#f97316" stroke-width="1.5"/>
+                        <path d="M18 20l4 6-4 6" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M30 20l-4 6 4 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="logo-text"><span class="fox">Fox</span><span class="community">Community</span></div>
+            </div>
+
+            <a href="/" class="back-link">← Wróć do logowania</a>
+
+            <div class="section-center">
+                <div class="page-title">Stwórz konto</div>
+                <div class="page-subtitle">Dołącz do Fox Community</div>
+            </div>
+
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label class="form-label" for="regEmail">Email address</label>
+                    <input type="email" id="regEmail" class="form-input" placeholder="name@example.com" autocomplete="email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="regPassword">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="regPassword" class="form-input has-toggle" placeholder="Min. 6 znaków" autocomplete="new-password" required minlength="6">
+                        <button type="button" class="toggle-btn" onclick="togglePassword('regPassword')">
+                            <span class="toggle-icon">👁️‍🗨️</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="regPasswordConfirm">Confirm password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="regPasswordConfirm" class="form-input has-toggle" placeholder="Powtórz hasło" autocomplete="new-password" required>
+                        <button type="button" class="toggle-btn" onclick="togglePassword('regPasswordConfirm')">
+                            <span class="toggle-icon">👁️‍🗨️</span>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Create Account</button>
+            </form>
+
+            <div class="form-links">
+                Masz już konto? <a href="/" class="btn-ghost">Sign in</a>
+            </div>
+        </div>
+        <div class="footer">© 2025 Fox Community. All rights reserved.</div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        auth.onAuthStateChanged(user => {
+            document.getElementById('loadingScreen').style.display = 'none';
+            if (user) window.location.href = '/dashboard.html';
+        });
+    </script>
+</body>
+</html>
